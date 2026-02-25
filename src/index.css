@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+
+*{
+  /* color: white; */
+}
+
+body{
+  height: 100%;
+  width: 100%;
+  background-color: black;
+}
+
+#tasklist::-webkit-scrollbar{
+    display: none;
+}
+
+#alltask::-webkit-scrollbar{
+    display: none;
+}
