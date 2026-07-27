@@ -1,7 +1,7 @@
-import React, { useContext, useState } from 'react'
+import React, { useContext, useState , useEffect } from 'react'
 import { AuthContext } from '../context/AuthProvider'
 
-const CreateTask = () => {
+const CreateTask = ({setNewCount}) => {
 // localStorage.clear()
     const [userData,setUserData] = useContext(AuthContext)
 
@@ -11,23 +11,38 @@ const CreateTask = () => {
     const [date, setTaskDate] = useState('')
     const [category, setCategory] = useState('')
 
-    const [newTask, setNewTask] = useState([])
+    const [newTask, setNewTask] = useState(null)
+
+
+    useEffect(() => {
+      if(newTask !== null){
+        userData.forEach((elem)=>{
+
+            if(newTask.asignTo == elem.firstName){
+                elem.tasks.push(newTask);
+               
+                elem.taskStats.newTask=elem.taskStats.newTask + 1 ;
+                if(newTask.newTask){
+                    setNewCount((prev)=>!prev)
+
+                }
+                
+            }
+        })
+        localStorage.setItem('employees',JSON.stringify(userData))
+        
+
+
+      }
+        
+    }, [newTask])
+    
 
     const submitHandler = (e)=>{
         e.preventDefault()
 
-        setNewTask({title,date,description,category,active:false,newTask:true,complete:false,failed:false})
+        setNewTask({asignTo , title,date,description,category,active:false,newTask:true,complete:false,failed:false})
         
-        const data = userData
-        data.forEach((elem)=>{
-            if(asignTo == elem.firstName){
-                elem.tasks.push(newTask)
-                elem.taskStats.newTask=elem.taskStats.newTask + 1 
-                
-            }
-        })
-        localStorage.setItem('employees',JSON.stringify(data))
-        console.log(data);
         
         
         setAsignTo('')

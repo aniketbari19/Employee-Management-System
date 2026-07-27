@@ -1,6 +1,12 @@
 import React from 'react'
+import { customHook } from '../../context/AuthProvider';
 
 const NewTask = ({data}) => {
+  console.log(data);
+
+  const [userData , setUserData] = customHook()
+  
+  
   return (
     
     <div className='shrink-0 h-full bg-blue-400 w-90 p-6 rounded-xl'>
@@ -18,4 +24,4 @@ const NewTask = ({data}) => {
   )
 }
 
-export default NewTask
+export default NewTask  

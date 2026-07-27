@@ -1,12 +1,11 @@
 import React, { useContext } from 'react'
-import { AuthContext } from '../context/AuthProvider'
+import { AuthContext, customHook } from '../context/AuthProvider'
 
-const AllTask = () => {
-
-    const [userData,setUserData] = useContext(AuthContext)
+const AllTask = ({newCount}) => {
 
     
-
+    const [userData,setUserData] = customHook()
+        
   return (
     <div id='alltask' className='h-[60%] bg-[#1c1c1c] mt-3 p-4 rounded'>
         <div className='flex justify-between items-center  bg-red-400 p-3 text-lg font-semibold mb-3 rounded-lg'>
@@ -19,6 +18,8 @@ const AllTask = () => {
 
         <div>
             {userData.map((elem , idx)=>{
+                // console.log(elem.tasks.newTask);
+                
                 return<div key={idx} className='flex justify-between items-center border-2 border-emerald-500 p-3 text-lg font-semibold mb-3 rounded-lg'>
                         <h2 className='w-1/5 text-lg font-medium '>{elem.firstName}</h2>
                         <h4 className='w-1/5 text-lg font-medium text-blue-400'>{elem.taskStats.newTask}</h4>

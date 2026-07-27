@@ -10,7 +10,7 @@ const employees = [
   {
     id: 1,
     firstName: "Amit",
-    email: "employee1@example.com",
+    email: "amit@example.com",
     password: "123",
     taskStats: {
       active: 1,
@@ -58,7 +58,7 @@ const employees = [
   {
     id: 2,
     firstName: "Rahul",
-    email: "employee2@example.com",
+    email: "rahul@example.com",
     password: "123",
     taskStats: {
       active: 2,
@@ -106,7 +106,7 @@ const employees = [
   {
     id: 3,
     firstName: "Sneha",
-    email: "employee3@example.com",
+    email: "sneha@example.com",
     password: "123",
     taskStats: {
       active: 1,
@@ -154,7 +154,7 @@ const employees = [
   {
     id: 4,
     firstName: "Priya",
-    email: "employee4@example.com",
+    email: "priya@example.com",
     password: "123",
     taskStats: {
       active: 2,
@@ -202,7 +202,7 @@ const employees = [
   {
     id: 5,
     firstName: "Vikram",
-    email: "employee5@example.com",
+    email: "vikram@example.com",
     password: "123",
     taskStats: {
       active: 1,
@@ -249,7 +249,7 @@ const employees = [
 ];
 
 
-
+// localStorage.clear()
 
 export const setLocalStorage = ()=>{
     localStorage.setItem('admin',JSON.stringify(admin))

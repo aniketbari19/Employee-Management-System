@@ -1,4 +1,4 @@
-import React, {createContext, useEffect, useState } from 'react'
+import React, {createContext, useEffect, useState , useContext } from 'react'
 import { getLocalStorage, setLocalStorage } from '../utils/LocalStorage'
 
 
@@ -28,6 +28,11 @@ const AuthProvider = ({children}) => {
         
     </div>
   )
+}
+
+
+export const customHook = ()=>{
+  return useContext(AuthContext);
 }
 
 export default AuthProvider

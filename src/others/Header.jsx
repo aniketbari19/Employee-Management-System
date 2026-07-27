@@ -1,7 +1,7 @@
 import React from 'react'
 
 const Header = (props) => {
-  console.log(props.data);
+  // console.log(props.data);
   
   const logOutUser = ()=>{
     localStorage.setItem('loggedInUser','')
